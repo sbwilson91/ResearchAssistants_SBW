@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly Run Report — 23 Nov – 30 Nov 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root{--o:#f97316;--a:#f59e0b;--t:#14b8a6;--r:#ef4444;--g:#22c55e;--p:#8b5cf6;
+         --bg:#080b12;--card:#141926;--bdr:#1a2035;--tx:#dde2f0;--mu:#4a5270;--dim:#1e2540;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--tx);font-family:'Source Serif 4',serif;font-weight:300;line-height:1.75;font-size:16px;}
+  .wrap{max-width:940px;margin:0 auto;padding:0 32px;}
+  @media(max-width:600px){.wrap{padding:0 16px;}}
+  .header{background:linear-gradient(180deg,#0f1520 0%,#080b12 100%);border-bottom:3px solid var(--o);padding:44px 0 36px;position:relative;overflow:hidden;}
+  .header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 65% 30%,rgba(249,115,22,.07) 0%,transparent 70%);pointer-events:none;}
+  .header-inner{position:relative;z-index:1;}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--o);text-transform:uppercase;margin-bottom:8px;}
+  .report-title{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,50px);font-weight:900;color:#fff;line-height:1;margin-bottom:6px;}
+  .report-title em{color:var(--o);font-style:italic;}
+  .report-sub{font-size:12px;color:var(--mu);font-family:'IBM Plex Mono',monospace;margin-top:6px;}
+  .ai-headline{background:linear-gradient(135deg,#0a1a0a,#0f1520);border:1px solid rgba(34,197,94,.2);border-left:4px solid var(--g);border-radius:10px;padding:20px 24px;margin:24px 0 0;}
+  .ai-hl-tag{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.16em;color:var(--g);text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+  .ai-hl-tag::before{content:'◆';font-size:8px;}
+  .ai-headline-text{font-family:'Playfair Display',serif;font-size:clamp(18px,3vw,24px);font-style:italic;color:#ccd4e8;line-height:1.4;}
+  .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:24px 0;}
+  .hs{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:14px 16px;}
+  .hs-l{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--mu);text-transform:uppercase;display:block;margin-bottom:4px;}
+  .hs-v{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:500;color:var(--o);display:block;line-height:1;}
+  .hs-v.g{color:var(--g);}.hs-v.t{color:var(--t);}.hs-v.a{color:var(--a);}.hs-v.r{color:var(--r);}.hs-v.m{color:var(--mu);}
+  .hs-delta{font-family:'IBM Plex Mono',monospace;font-size:11px;margin-top:3px;display:block;}
+  .section{padding:40px 0 28px;border-top:1px solid var(--bdr);}
+  .sh{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--o);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+  .sh::after{content:'';flex:1;height:1px;background:var(--bdr);}
+  .ai-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);border-radius:4px;padding:2px 7px;font-size:9px;color:var(--g);letter-spacing:.06em;}
+  .narrative{max-width:720px;}
+  .narrative p{color:#8090b0;font-size:15px;line-height:1.9;margin-bottom:1.3em;}
+  .narrative p strong{color:var(--tx);font-weight:600;}
+  .signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:20px 0;}
+  .signal{background:var(--card);border:1px solid var(--bdr);border-radius:9px;padding:15px 17px;}
+  .signal-positive{border-left:3px solid var(--g);}.signal-warning{border-left:3px solid var(--r);}.signal-neutral{border-left:3px solid var(--t);}
+  .signal-header{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+  .signal-icon{font-size:14px;font-weight:700;}.signal-label{font-size:13px;font-weight:600;color:var(--tx);}
+  .signal-detail{font-size:13px;color:var(--mu);line-height:1.65;}
+  .next-focus{background:linear-gradient(135deg,#0f0f1a,#0f1520);border:1px solid rgba(139,92,246,.25);border-left:4px solid var(--p);border-radius:10px;padding:18px 22px;margin-top:20px;}
+  .nf-tag{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--p);text-transform:uppercase;margin-bottom:8px;}
+  .nf-body{font-size:14px;color:#8090b0;line-height:1.75;}
+  .fig{background:var(--card);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;margin:18px 0;}
+  .fig-h{padding:16px 20px 0;display:flex;justify-content:space-between;}
+  .fig-title{font-size:14px;font-weight:600;color:var(--tx);}.fig-n{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--o);letter-spacing:.1em;text-transform:uppercase;}
+  .fig-body{padding:14px 20px;}.fig-cap{padding:10px 20px 14px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--mu);border-top:1px solid var(--bdr);line-height:1.6;}
+  canvas{display:block;width:100%!important;}
+  .act-grid{display:flex;flex-direction:column;gap:8px;}
+  .act-card{background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:12px 16px;}
+  .act-meta{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--mu);}
+  .act-name{font-size:14px;font-weight:600;color:var(--tx);margin:3px 0 6px;}
+  .act-stats{display:flex;gap:14px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--t);}
+  .act-desc{font-size:12px;color:var(--mu);font-style:italic;margin-top:8px;border-left:2px solid var(--dim);padding-left:10px;line-height:1.6;}
+  .empty{color:var(--mu);font-size:14px;padding:8px 0;}
+  .zones{display:flex;flex-direction:column;gap:9px;}
+  .zr{display:flex;align-items:center;gap:10px;}
+  .zl{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mu);width:90px;flex-shrink:0;}
+  .zb{flex:1;height:6px;background:var(--dim);border-radius:3px;overflow:hidden;}
+  .zbi{height:100%;border-radius:3px;opacity:.85;}
+  .zp{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mu);width:30px;text-align:right;}
+  /* ANALYTICS */
+  .analytics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+  .analytics-card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:16px;}
+  .ac-wide{grid-column:1/-1;}
+  .ac-header{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+  .ac-icon{font-size:16px;}.ac-title{font-size:13px;font-weight:600;color:var(--tx);flex:1;}
+  .ac-badge{font-family:'IBM Plex Mono',monospace;font-size:10px;}
+  .ac-metrics{display:flex;flex-wrap:wrap;gap:12px;}
+  .ac-metric{display:flex;flex-direction:column;gap:2px;min-width:70px;}
+  .ac-mk{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;}
+  .ac-mv{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:500;color:var(--tx);}
+  .pred-table{width:100%;border-collapse:collapse;font-size:12px;}
+  .pred-table th{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--mu);text-transform:uppercase;padding:5px 8px;border-bottom:1px solid var(--bdr);text-align:left;}
+  .pred-table td{padding:7px 8px;border-bottom:1px solid var(--dim);}
+  .pred-dist{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--mu);}
+  .pred-time{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:var(--tx);}
+  /* SPEED */
+  .speed-grid{display:flex;flex-direction:column;gap:20px;}
+  .speed-card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;border-top:3px solid var(--o);}
+  .speed-card-header{padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--bdr);}
+  .speed-date{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--mu);}
+  .speed-name{font-size:15px;font-weight:600;color:var(--tx);margin-top:3px;}
+  .speed-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .speed-badge{font-family:'IBM Plex Mono',monospace;font-size:10px;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.3);color:var(--o);padding:3px 8px;border-radius:4px;}
+  .speed-best{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--mu);}.speed-best strong{color:var(--g);}
+  .speed-hr{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--r);}
+  .speed-chart-wrap{padding:14px 20px 0;}
+  .speed-table-wrap{padding:14px 20px 20px;overflow-x:auto;}
+  .speed-table{width:100%;border-collapse:collapse;font-family:'IBM Plex Mono',monospace;font-size:12px;}
+  .speed-table th{color:var(--mu);text-transform:uppercase;font-size:9px;letter-spacing:.1em;padding:5px 8px;border-bottom:1px solid var(--bdr);text-align:left;}
+  .speed-table td{padding:7px 8px;border-bottom:1px solid var(--dim);}
+  .effort-row td{color:var(--tx);}.iv-label,.iv-pace{color:var(--o);font-weight:500;}.iv-peak{color:var(--g);}
+  .rec-row td{color:var(--mu);font-size:11px;}.rec-label,.rec-pace{color:var(--t);}
+  /* PLAN */
+  .plan-grid{display:flex;flex-direction:column;gap:10px;}
+  .plan-row{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:14px 18px;}
+  .plan-completed{border-left:3px solid var(--g);}.plan-skipped{border-left:3px solid var(--r);}
+  .plan-row-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+  .plan-icon{font-size:14px;font-weight:700;}.plan-date{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mu);}
+  .plan-name{font-size:14px;font-weight:600;color:var(--tx);flex:1;}
+  .plan-steps{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mu);background:var(--bg);border-radius:6px;padding:10px 12px;margin:8px 0;line-height:1.7;}
+  .plan-actual{display:flex;gap:12px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--t);margin-top:8px;}
+  .plan-note{font-size:12px;color:var(--mu);font-style:italic;margin-top:6px;border-left:2px solid var(--dim);padding-left:10px;}
+  /* UPCOMING */
+  .upcoming-grid{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+  .upcoming-card{background:var(--card);border:1px solid var(--bdr);border-left:3px solid var(--p);border-radius:8px;padding:12px 16px;}
+  .upcoming-date{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--mu);}
+  .upcoming-name{font-size:14px;font-weight:600;color:var(--tx);margin:3px 0 6px;}
+  .upcoming-steps{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mu);line-height:1.7;}
+  /* FOOTER */
+  .race-card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:18px 20px;}
+  .footer{border-top:1px solid var(--bdr);padding:32px 0 48px;margin-top:48px;}
+  .footer p{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--mu);line-height:1.9;}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="wrap header-inner">
+    <div class="tag">ResearchAssistants_SBW · Running Bot · Garmin + Claude</div>
+    <div class="report-title">Week of <em>23 Nov – 30 Nov 2026</em></div>
+    <div class="report-sub">Generated Monday 30 November 2026, 02:34 UTC</div>
+    <div class="ai-headline">
+      <div class="ai-hl-tag">Claude · Weekly Read</div>
+      <div class="ai-headline-text">Zero kilometres, zero runs — the off-season floor has arrived.</div>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="hero" style="margin-top:24px;">
+    <div class="hs"><span class="hs-l">This Week</span><span class="hs-v ">0 km</span><span class="hs-delta" style="color:#ef4444">-34.8 km</span></div>
+    <div class="hs"><span class="hs-l">Runs</span><span class="hs-v">0</span></div>
+    <div class="hs"><span class="hs-l">Avg Pace</span><span class="hs-v t">–/km</span></div>
+    <div class="hs"><span class="hs-l">Avg HR</span><span class="hs-v r">–</span></div>
+    <div class="hs"><span class="hs-l">Elevation</span><span class="hs-v a">0 m</span></div>
+    <div class="hs"><span class="hs-l">8-wk Avg</span><span class="hs-v m">34.8 km</span></div>
+    <div class="hs"><span class="hs-l">Streak</span><span class="hs-v" style="color:#4a5270">0d</span></div>
+    <div class="hs"><span class="hs-l">Aero Eff.</span><span class="hs-v t">5:50/km</span><span class="hs-delta" style="color:#22c55e">↑ 7s/km vs prior 8 wks</span></div>
+  </div>
+  
+  <div class="section">
+    <div class="sh">Race Schedule
+      <span style="font-size:10px;font-family:'IBM Plex Mono',monospace;color:#4a5270;
+                   background:rgba(139,92,246,.12);padding:3px 8px;border-radius:10px;
+                   text-transform:uppercase;letter-spacing:.08em;font-weight:500;">Off-Season</span>
+    </div>
+    <div style="font-size:12px;color:#4a5270;margin-bottom:16px;">Recovery and unstructured training.</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+      
+    <div class="race-card" style="">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+        <div>
+          <div style="font-family:'Source Serif 4',serif;font-size:15px;font-weight:600;color:#dde2f0;">Backyard Ultra</div>
+          <div style="font-size:10px;color:#4a5270;text-transform:uppercase;letter-spacing:.08em;margin-top:2px;">Backyard Ultra · 2026-08-29</div>
+          
+        </div>
+        <div style="text-align:right;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:28px;font-weight:500;color:#f97316;line-height:1;">-93</div>
+          <div style="font-size:10px;color:#4a5270;text-transform:uppercase;letter-spacing:.08em;">days</div>
+        </div>
+      </div>
+      <div style="margin-bottom:8px;">
+        <div style="height:3px;background:#1a2035;border-radius:2px;">
+          <div style="height:3px;width:100%;background:#4a5270;border-radius:2px;transition:width .3s;"></div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#4a5270;font-weight:500;">Off-Season</div>
+      <div style="font-size:11px;color:#4a5270;margin-top:2px;">Recovery and unstructured training.</div>
+    </div>
+    <div class="race-card" style="border-top:2px solid #f97316;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+        <div>
+          <div style="font-family:'Source Serif 4',serif;font-size:15px;font-weight:600;color:#dde2f0;">Copenhagen Half Marathon</div>
+          <div style="font-size:10px;color:#4a5270;text-transform:uppercase;letter-spacing:.08em;margin-top:2px;">Half Marathon · 2026-09-20</div>
+          <div style="font-size:11px;color:#f97316;margin-top:4px;">sub-1:30</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:28px;font-weight:500;color:#f97316;line-height:1;">-71</div>
+          <div style="font-size:10px;color:#4a5270;text-transform:uppercase;letter-spacing:.08em;">days</div>
+        </div>
+      </div>
+      <div style="margin-bottom:8px;">
+        <div style="height:3px;background:#1a2035;border-radius:2px;">
+          <div style="height:3px;width:100%;background:#4a5270;border-radius:2px;transition:width .3s;"></div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#4a5270;font-weight:500;">Off-Season</div>
+      <div style="font-size:11px;color:#4a5270;margin-top:2px;">Recovery and unstructured training.</div>
+    </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="sh">Weekly Analysis <span class="ai-badge">◆ Claude</span></div>
+    <div class="narrative"><p>A complete zero week is unusual enough to demand context rather than alarm. The race calendar confirms both primary targets — Backyard Ultra and Copenhagen Half — are now in the past, sitting at -13 and -10 weeks respectively. This is a genuine off-season, not an injury hole, and a full rest week after a compressed autumn block (51.9 → 42.8 → 56.2 → 29.7 → 37.1 → 3.1 → 23.0 → 0 km) is physiologically coherent. The pattern over the last eight weeks tells a story of a disrupted block: a peak at 56.2 km in mid-October followed by a sharp, irregular collapse through November — a 3.1 km week being the clearest signal that something forced the hand, likely illness or accumulated fatigue from the race block.</p><p>The skipped mile-K-mile rep session on Monday 24th is consistent with the broader shutdown — no run happened at all that week. Rather than treating this as a missed quality opportunity, it reads as the system enforcing rest that perhaps wasn't taken voluntarily. The 8-week rolling average sitting at 34.8 km suggests the block as a whole was moderate rather than heavy, but the volatility — swings from 56 km to 3 km — is a classic sign of a body resisting a training signal it isn't ready for. A clean zero week resets that signal.</p><p>The October parkrun of 23:01 is now the only recent race data point and notably sits well behind the all-time PB of 19:57, which itself pre-dates the sub-1:30 half marathon context. That gap will need addressing when structured training resumes, but it carries no urgency in the current phase.</p></div>
+    <div class="signals"><div class="signal signal-neutral"><div class="signal-header"><span class="signal-icon" style="color:#14b8a6">→</span><span class="signal-label">Zero-week: appropriate shutdown</span></div><div class="signal-detail">Both A-races are done and the November block was visibly collapsing (3.1 km week, then 23 km, now zero). A full rest week resets the acute:chronic ratio cleanly and removes the overreach risk that was building from the volatile autumn.</div></div><div class="signal signal-positive"><div class="signal-header"><span class="signal-icon" style="color:#22c55e">↑</span><span class="signal-label">Aerobic efficiency nudging forward</span></div><div class="signal-detail">5:50/km at 130–145 bpm is 7 seconds faster than the prior 8-week average despite zero training load — most likely reflecting improved cardiac recovery as cumulative fatigue dissipates. This is a readiness signal, not a fitness gain, but it suggests the base is primed to respond quickly when volume returns.</div></div><div class="signal signal-neutral"><div class="signal-header"><span class="signal-icon" style="color:#14b8a6">→</span><span class="signal-label">VO₂ at 55.1 — sub-90 gap remains</span></div><div class="signal-detail">The sub-1:30 HM target requires approximately 58+ ml/kg/min. At 55.1 heading into the off-season, there is roughly a 3-point gap to close — achievable across a structured winter block but not trivial. This sets the ambition level for the next training cycle.</div></div><div class="signal signal-warning"><div class="signal-header"><span class="signal-icon" style="color:#ef4444">⚠</span><span class="signal-label">S&C gap accumulating</span></div><div class="signal-detail">The calf/posterior chain work that addressed the km-37 Marathon limiter and the 92 mm vertical oscillation issue has stalled alongside running volume. Rest heals fatigue, not structural weakness — restarting 2×/week posterior chain S&C before the next volume ramp is the highest-value action of the off-season.</div></div><div class="signal signal-warning"><div class="signal-header"><span class="signal-icon" style="color:#ef4444">⚠</span><span class="signal-label">Parkrun baseline well off PB</span></div><div class="signal-detail">October's 23:01 parkrun — the only recent race signal — sits 3 minutes behind the 19:57 PB and implies current 5K fitness closer to 20:17 (Garmin model). Combined with the disrupted autumn block, this confirms the winter cycle needs to rebuild speed before targeting sub-19:30.</div></div><div class="signal signal-neutral"><div class="signal-header"><span class="signal-icon" style="color:#14b8a6">→</span><span class="signal-label">10K model outpacing HM model</span></div><div class="signal-detail">Predicted 10K of 43:19 (ahead of PB) versus HM of 1:37:40 (behind PB) is a classic low-volume aerobic fingerprint: the shorter model holds up better because it leans on VO₂ max rather than sustained threshold endurance, which degrades faster when weekly load drops below 30 km.</div></div></div>
+    <div class="next-focus"><div class="nf-tag">Focus for next week</div><div class="nf-body">Re-establish the running habit with 3–4 genuinely easy outings — HR capped at 145, no pace targets — and restart posterior chain S&C on day one back. The fitness will return quickly; the structural work takes longer and cannot be borrowed from later.</div></div>
+  </div>
+  
+  <div class="section">
+    <div class="sh">Garmin Analytics <span class="ai-badge">◆ Claude</span></div>
+    <div class="analytics-grid">
+      <div class="analytics-card">
+        <div class="ac-header">
+          <span class="ac-icon">⚡</span>
+          <span class="ac-title">Training Load</span>
+          <span class="ac-badge" style="color:#4a5270">Unknown</span>
+        </div>
+        <div class="ac-metrics">
+          <div class="ac-metric">
+            <span class="ac-mk">Acute (7d)</span>
+            <span class="ac-mv">–</span>
+          </div>
+          <div class="ac-metric">
+            <span class="ac-mk">Chronic (28d)</span>
+            <span class="ac-mv">–</span>
+          </div>
+          <div class="ac-metric">
+            <span class="ac-mk">Ratio</span>
+            <span class="ac-mv" style="color:#4a5270">–</span>
+          </div>
+          <div class="ac-metric">
+            <span class="ac-mk">Zone</span>
+            <span class="ac-mv" style="color:#4a5270;font-size:11px;">–</span>
+          </div>
+        </div>
+      </div>
+      <div class="analytics-card">
+        <div class="ac-header">
+          <span class="ac-icon">❤️</span>
+          <span class="ac-title">VO₂ Max</span>
+          <span class="ac-badge" style="color:#22c55e">+0.0 (1wk)</span>
+        </div>
+        <div class="ac-metrics">
+          <div class="ac-metric">
+            <span class="ac-mk">Current</span>
+            <span class="ac-mv">55.1</span>
+          </div>
+          <div class="ac-metric">
+            <span class="ac-mk">5wk ago</span>
+            <span class="ac-mv">55.1</span>
+          </div>
+          <div class="ac-metric">
+            <span class="ac-mk">Trend</span>
+            <span class="ac-mv" style="color:#22c55e">+0.0</span>
+          </div>
+        </div>
+        <canvas id="chart-vo2" height="50" style="margin-top:10px;"></canvas>
+        <script>
+        new Chart(document.getElementById('chart-vo2'),{
+          type:'line',
+          data:{labels:["11-02"],datasets:[{
+            data:[55.1],borderColor:'#22c55e',
+            backgroundColor:'#22c55e22',borderWidth:2,
+            pointRadius:3,tension:0.3,fill:true
+          }]},
+          options:{responsive:true,maintainAspectRatio:true,animation:false,
+            plugins:{legend:{display:false},tooltip:{enabled:false}},
+            scales:{x:{display:false},y:{display:false}}
+          }
+        });
+        </script>
+      </div>
+      <div class="analytics-card ac-wide">
+        <div class="ac-header">
+          <span class="ac-icon">🏁</span>
+          <span class="ac-title">Race Predictions</span>
+        </div>
+        <table class="pred-table">
+          <thead><tr>
+            <th>Distance</th><th>Predicted</th>
+            <th>vs PB</th><th>vs Target</th>
+          </tr></thead>
+          <tbody>
+          <tr>
+            <td class="pred-dist">5k</td>
+            <td class="pred-time">20:17</td>
+            <td style="color:#ef4444;font-family:'IBM Plex Mono',monospace;font-size:11px;">+0:25</td>
+            <td style="color:#4a5270;font-family:'IBM Plex Mono',monospace;font-size:11px;">–</td>
+          </tr>
+          <tr>
+            <td class="pred-dist">10k</td>
+            <td class="pred-time">43:19</td>
+            <td style="color:#22c55e;font-family:'IBM Plex Mono',monospace;font-size:11px;">0:15</td>
+            <td style="color:#4a5270;font-family:'IBM Plex Mono',monospace;font-size:11px;">–</td>
+          </tr>
+          <tr>
+            <td class="pred-dist">Half</td>
+            <td class="pred-time">1:37:40</td>
+            <td style="color:#ef4444;font-family:'IBM Plex Mono',monospace;font-size:11px;">+4:45</td>
+            <td style="color:#f97316;font-family:'IBM Plex Mono',monospace;font-size:11px;">+7:40</td>
+          </tr>
+          <tr>
+            <td class="pred-dist">Marathon</td>
+            <td class="pred-time">3:37:46</td>
+            <td style="color:#ef4444;font-family:'IBM Plex Mono',monospace;font-size:11px;">+7:01</td>
+            <td style="color:#f97316;font-family:'IBM Plex Mono',monospace;font-size:11px;">+17:46</td>
+          </tr></tbody>
+        </table>
+      </div></div>
+    <div class="narrative" style="margin-top:24px;"><p>With no training load this week and only a single VO₂ max reading of 55.1 ml/kg/min on record (from 2 November), the fitness picture has gone dark — but what that number tells us is worth sitting with. At 55.1, Sean is sitting right at the threshold where sub-3:20 marathon becomes achievable but sub-1:30 half marathon (which typically requires ~58+ ml/kg/min) remains a meaningful stretch. Given Copenhagen Half is now a historical result — the race was 20 September — the VO₂ figure is a post-mortem data point rather than a live target signal. What matters for future planning is what 55.1 represents as a floor: this is the fitness baseline heading into an off-season, after a year that included a 90 km ultra at Ultravasan and the Backyard Ultra in August.</p><p>The race predictions are similarly historical context. A projected HM of 1:37:40 versus the actual PB of 1:32:55 reflects the fitness dip through the disrupted autumn block, not a durable regression — Sean has demonstrated he can build to 1:32 fitness with consistent load. The 10K prediction of 43:19 is the most encouraging number, sitting 15 seconds ahead of the Frost Cup PB, suggesting the aerobic base retained more than the HM model implies. That discrepancy likely reflects Garmin's heavier weighting of recent low-volume weeks pulling the longer-distance models down disproportionately.</p><p>Aerobic efficiency at 5:50/km at 130–145 bpm — 7 seconds per km faster than the prior 8-week average — is a genuinely interesting signal in a zero-load week. It most plausibly reflects cardiac drift correction: with no training stress, resting HR has recovered and easy-effort HR zones have recalibrated slightly. It is not a fitness gain; it is a readiness signal. The body is recovered enough that when running resumes, the efficiency ceiling will be higher than it was mid-disruption.</p></div>
+    <div class="narrative" style="margin-top:12px;"><p>No quality sessions means no meaningful cadence or oscillation data to assess this week. The last recorded dynamics context — cadence consolidating at 172–179 spm during quality work, vertical oscillation around 92 mm weekly average — remains the reference point, but it carries no current-week signal. What is worth noting is that a full rest week, combined with no structured S&C either, means the calf/posterior chain work that was identified as a key limiter through the half marathon block has also stalled. That is the one form-adjacent concern worth flagging: the km-37 calf failure at Copenhagen Marathon was the product of a structural deficit, not a fitness deficit, and rest alone does not rebuild posterior chain endurance. When training resumes, reinstating the 2×/week S&C before volume climbs is the priority over pace.</p></div>
+  </div>
+  
+  
+  <div class="section">
+    <div class="sh">Plan vs Actual <span class="ai-badge">◆ Garmin + Claude</span></div>
+    <div class="plan-grid">
+      <div class="plan-row plan-skipped">
+        <div class="plan-row-header">
+          <span class="plan-icon" style="color:#ef4444">✗</span>
+          <span class="plan-date">2026-11-24</span>
+          <span class="plan-name">Mile-K-mile reps</span>
+        </div>
+        <div class="plan-steps">  Warmup: lap button<br>  Interval: 1.6 km<br>  Recovery: 1:30 min<br>  Interval: 1.0 km<br>  Recovery: 1:30 min<br>  Interval: 1.6 km<br>  Recovery: 1:30 min<br>  Interval: 1.0 km<br>  Recovery: 1:30 min<br>  Interval: 1.6 km<br>  Cooldown: lap button</div><div style="font-family:IBM Plex Mono,monospace;font-size:11px;color:#ef4444;margin-top:6px;">No matching run found</div>
+      </div></div>
+    <div class="narrative" style="margin-top:20px;"><p>The only scheduled session — Monday's mile-K-mile rep workout — was skipped, making this a 0-from-1 week against plan. Given the broader context (zero runs for the entire week, the sharp volume collapse through November, and both A-races now in the rear-view mirror), this is entirely appropriate. There is no physiological case for forcing threshold-adjacent intervals into a depleted off-season week. The plan was likely a relic from before the racing block concluded; the body's answer — complete rest — was the correct one.</p></div>
+  </div>
+  
+  <div class="section">
+    <div class="sh">Next Week <span class="ai-badge">◆ Garmin schedule</span></div>
+    
+    <div class="next-focus"><div class="nf-tag">Claude's read on next week</div><div class="nf-body">Nothing is scheduled on the Garmin plan visible here, which fits the off-season phase. The right approach for the week ahead is unstructured low-pressure running: 3–4 easy outings of 5–8 km, HR capped at 145 bpm, zero pace targets, and a focus on simply re-establishing the habit of daily movement rather than training load. If legs feel genuinely fresh by Thursday or Friday, a short 20–25 minute fartlek with MRC would be a welcome social session — but treat it as running, not as a quality block.</div></div>
+  </div>
+  
+  <div class="section">
+    <div class="sh">Training Calendar</div>
+    <div style="overflow-x:auto;padding-bottom:8px;">
+      <div style="display:flex;gap:3px;align-items:flex-start;min-width:max-content;">
+        <div style="display:flex;flex-direction:column;gap:2px;padding-top:14px;margin-right:2px;">
+          <div style="height:11px;font-family:IBM Plex Mono,monospace;font-size:8px;color:#2a3050;line-height:11px;">M</div><div style="height:11px;font-family:IBM Plex Mono,monospace;font-size:8px;color:#2a3050;line-height:11px;">T</div><div style="height:11px;font-family:IBM Plex Mono,monospace;font-size:8px;color:#2a3050;line-height:11px;">W</div><div style="height:11px;font-family:IBM Plex Mono,monospace;font-size:8px;color:#2a3050;line-height:11px;">T</div><div style="height:11px;font-family:IBM Plex Mono,monospace;font-size:8px;color:#2a3050;line-height:11px;">F</div><div style="height:11px;font-family:IBM Plex Mono,monospace;font-size:8px;color:#2a3050;line-height:11px;">S</div><div style="height:11px;font-family:IBM Plex Mono,monospace;font-size:8px;color:#2a3050;line-height:11px;">S</div>
+        </div>
+        <div>
+          <div style="display:flex;gap:3px;margin-bottom:3px;"><div style="grid-column:1;font-family:IBM Plex Mono,monospace;font-size:8px;color:#2a3050;white-space:nowrap;">Aug</div><div style="grid-column:5;font-family:IBM Plex Mono,monospace;font-size:8px;color:#2a3050;white-space:nowrap;">Sep</div><div style="grid-column:9;font-family:IBM Plex Mono,monospace;font-size:8px;color:#2a3050;white-space:nowrap;">Oct</div><div style="grid-column:13;font-family:IBM Plex Mono,monospace;font-size:8px;color:#2a3050;white-space:nowrap;">Nov</div></div>
+          <div style="display:flex;gap:3px;"><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-08-10" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-08-11 — 12.2km" style="width:11px;height:11px;border-radius:2px;background:#14b8a6;"></div><div title="2026-08-12 — 7.3km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-08-13" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-08-14 — 8.7km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-08-15 — 14.3km" style="width:11px;height:11px;border-radius:2px;background:#14b8a6;"></div><div title="2026-08-16 — 11.3km" style="width:11px;height:11px;border-radius:2px;background:#14b8a6;"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-08-17" style="width:11px;height:11px;border-radius:2px;background:#242c45;"></div><div title="2026-08-18" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-08-19" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-08-20" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-08-21 — 10.7km" style="width:11px;height:11px;border-radius:2px;background:#14b8a6;"></div><div title="2026-08-22" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-08-23 — 6.0km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-08-24 — 6.1km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-08-25 — 5.1km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-08-26" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-08-27 — 5.8km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-08-28" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-08-29 — 67.9km" style="width:11px;height:11px;border-radius:2px;background:#f97316;"></div><div title="2026-08-30" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-08-31 — 2.1km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-09-01 — 5.2km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-09-02" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-09-03" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-09-04 — 6.4km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-09-05 — 7.3km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-09-06 — 2.1km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-09-07 — 10.4km" style="width:11px;height:11px;border-radius:2px;background:#14b8a6;"></div><div title="2026-09-08 — 7.7km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-09-09 — 2.1km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-09-10 — 9.3km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-09-11" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-09-12" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-09-13 — 8.4km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-09-14" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-09-15 — 10.8km" style="width:11px;height:11px;border-radius:2px;background:#14b8a6;"></div><div title="2026-09-16" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-09-17" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-09-18" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-09-19" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-09-20 — 21.3km" style="width:11px;height:11px;border-radius:2px;background:#f59e0b;"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-09-21" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-09-22" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-09-23 — 4.8km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-09-24 — 5.7km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-09-25 — 4.8km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-09-26 — 10.9km" style="width:11px;height:11px;border-radius:2px;background:#14b8a6;"></div><div title="2026-09-27 — 7.0km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-09-28 — 5.0km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-09-29 — 3.6km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-09-30 — 5.3km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-10-01 — 4.6km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-10-02 — 6.1km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-10-03 — 6.7km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-10-04 — 3.3km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-10-05 — 10.0km" style="width:11px;height:11px;border-radius:2px;background:#14b8a6;"></div><div title="2026-10-06 — 8.8km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-10-07 — 2.3km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-10-08 — 3.3km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-10-09 — 8.8km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-10-10 — 3.4km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-10-11 — 15.1km" style="width:11px;height:11px;border-radius:2px;background:#f59e0b;"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-10-12 — 3.2km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-10-13 — 11.6km" style="width:11px;height:11px;border-radius:2px;background:#14b8a6;"></div><div title="2026-10-14 — 11.0km" style="width:11px;height:11px;border-radius:2px;background:#14b8a6;"></div><div title="2026-10-15 — 2.6km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-10-16 — 4.8km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-10-17 — 7.3km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-10-18 — 2.3km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-10-19 — 3.4km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-10-20 — 7.0km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-10-21 — 10.3km" style="width:11px;height:11px;border-radius:2px;background:#14b8a6;"></div><div title="2026-10-22 — 7.9km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-10-23 — 5.0km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-10-24 — 3.9km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-10-25 — 18.7km" style="width:11px;height:11px;border-radius:2px;background:#f59e0b;"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-10-26 — 3.3km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-10-27 — 10.2km" style="width:11px;height:11px;border-radius:2px;background:#14b8a6;"></div><div title="2026-10-28 — 3.5km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-10-29 — 5.0km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-10-30 — 5.0km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-10-31" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-01 — 2.6km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-11-02 — 5.5km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-11-03" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-04 — 5.4km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-11-05" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-06 — 5.0km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-11-07" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-08 — 21.2km" style="width:11px;height:11px;border-radius:2px;background:#f59e0b;"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-11-09" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-10 — 3.1km" style="width:11px;height:11px;border-radius:2px;background:#164e63;"></div><div title="2026-11-11" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-12" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-13" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-14" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-15" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-11-16" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-17" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-18 — 9.0km" style="width:11px;height:11px;border-radius:2px;background:#0e7490;"></div><div title="2026-11-19" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-20" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-21" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-22 — 14.0km" style="width:11px;height:11px;border-radius:2px;background:#14b8a6;"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-11-23" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-24" style="width:11px;height:11px;border-radius:2px;background:#242c45;"></div><div title="2026-11-25" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-26" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-27" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-28" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-11-29" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><div title="2026-11-30" style="width:11px;height:11px;border-radius:2px;background:#1a2035;"></div><div title="2026-12-01" style="width:11px;height:11px;border-radius:2px;background:#1a2035;opacity:.25;"></div><div title="2026-12-02" style="width:11px;height:11px;border-radius:2px;background:#1a2035;opacity:.25;"></div><div title="2026-12-03" style="width:11px;height:11px;border-radius:2px;background:#1a2035;opacity:.25;"></div><div title="2026-12-04" style="width:11px;height:11px;border-radius:2px;background:#1a2035;opacity:.25;"></div><div title="2026-12-05" style="width:11px;height:11px;border-radius:2px;background:#1a2035;opacity:.25;"></div><div title="2026-12-06" style="width:11px;height:11px;border-radius:2px;background:#1a2035;opacity:.25;"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:14px;margin-top:10px;flex-wrap:wrap;"><div style="display:flex;align-items:center;gap:4px;font-family:IBM Plex Mono,monospace;font-size:9px;color:#4a5270;"><div style="width:9px;height:9px;border-radius:2px;background:#1a2035;"></div>rest</div><div style="display:flex;align-items:center;gap:4px;font-family:IBM Plex Mono,monospace;font-size:9px;color:#4a5270;"><div style="width:9px;height:9px;border-radius:2px;background:#14b8a6;"></div>5–15km</div><div style="display:flex;align-items:center;gap:4px;font-family:IBM Plex Mono,monospace;font-size:9px;color:#4a5270;"><div style="width:9px;height:9px;border-radius:2px;background:#f59e0b;"></div>15–25km</div><div style="display:flex;align-items:center;gap:4px;font-family:IBM Plex Mono,monospace;font-size:9px;color:#4a5270;"><div style="width:9px;height:9px;border-radius:2px;background:#f97316;"></div>25km+</div></div>
+  </div>
+  <div class="section">
+    <div class="sh">Volume — Last 16 Weeks</div>
+    <div class="fig">
+      <div class="fig-h"><span class="fig-title">Weekly Distance & Rolling Average</span><span class="fig-n">Fig. 1</span></div>
+      <div class="fig-body"><canvas id="chart-weekly" height="220"></canvas></div>
+      <div class="fig-cap">Weekly distance (bars). Orange = this week. Teal dashed = 8-week rolling average.</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="sh">Notable Activities</div>
+    <div class="act-grid"><p class="empty">No notable activities this week.</p></div>
+  </div>
+  <div class="section">
+    <div class="sh">Heart Rate</div>
+    <div class="fig">
+      <div class="fig-h"><span class="fig-title">Average HR per Week</span><span class="fig-n">Fig. 2</span></div>
+      <div class="fig-body"><canvas id="chart-hr" height="200"></canvas></div>
+      <div class="fig-cap">Sustained downward trend at maintained volume = improving aerobic fitness.</div>
+    </div>
+    <div class="fig">
+      <div class="fig-h"><span class="fig-title">HR Zone Distribution — This Week</span><span class="fig-n">Fig. 3</span></div>
+      <div class="fig-body"><div class="zones"><div class="zr"><div class="zl">Z1 Recovery</div><div class="zb"><div class="zbi" style="width:0%;background:#60a5fa;"></div></div><div class="zp">0%</div></div><div class="zr"><div class="zl">Z2 Easy</div><div class="zb"><div class="zbi" style="width:0%;background:#14b8a6;"></div></div><div class="zp">0%</div></div><div class="zr"><div class="zl">Z3 Aerobic</div><div class="zb"><div class="zbi" style="width:0%;background:#f59e0b;"></div></div><div class="zp">0%</div></div><div class="zr"><div class="zl">Z4 Threshold</div><div class="zb"><div class="zbi" style="width:0%;background:#f97316;"></div></div><div class="zp">0%</div></div><div class="zr"><div class="zl">Z5 Max</div><div class="zb"><div class="zbi" style="width:0%;background:#ef4444;"></div></div><div class="zp">0%</div></div></div></div>
+      <div class="fig-cap">Seconds per zone from Garmin activity data.</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="sh">Aerobic Efficiency</div>
+    <div class="fig">
+      <div class="fig-h"><span class="fig-title">Pace at 130–145 bpm — 8-Week Rolling</span><span class="fig-n">Fig. 4</span></div>
+      <div class="fig-body" style="padding:20px 24px;">
+        <div style="display:flex;align-items:flex-end;gap:32px;flex-wrap:wrap;">
+          <div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;">Current 8-week avg</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:36px;font-weight:500;color:var(--t);">5:50/km</div>
+          </div>
+          <div><div style="font-family:IBM Plex Mono,monospace;font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;">vs prior 8 weeks</div><div style="font-family:IBM Plex Mono,monospace;font-size:22px;font-weight:500;color:#22c55e;">↑ 7s/km vs prior 8 wks</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="sh">Parkrun</div>
+    <div style="background:var(--card);border:1px solid rgba(245,158,11,.3);border-left:3px solid var(--a);border-radius:8px;padding:13px 16px;margin-bottom:14px;"><div style="font-family:IBM Plex Mono,monospace;font-size:9px;color:var(--a);text-transform:uppercase;letter-spacing:.12em;">All-Time PB</div><div style="font-family:IBM Plex Mono,monospace;font-size:22px;color:var(--a);margin-top:4px;">23:01 (2026-10-17)</div></div>
+    
+    <div class="fig">
+      <div class="fig-h"><span class="fig-title">Parkrun Times & HR</span><span class="fig-n">Fig. 5</span></div>
+      <div class="fig-body"><canvas id="chart-parkrun" height="230"></canvas></div>
+      <div class="fig-cap">Finish time (bars, left). HR (line, right). Green = sub-20.</div>
+    </div>
+  </div>
+  <div class="footer">
+    <p>ResearchAssistants_SBW · running_bot · Monday 30 November 2026, 02:34 UTC<br>
+    Garmin Connect (activities + analytics + calendar) · Claude (claude-sonnet-4-6)</p>
+  </div>
+</div>
+<script>
+const GC='rgba(26,32,53,.9)',TC='#2a3050';
+Chart.defaults.color='#4a5270';Chart.defaults.font.family="'IBM Plex Mono',monospace";Chart.defaults.font.size=11;
+const wd=[53.8, 16.7, 85.0, 23.1, 37.9, 32.1, 33.2, 34.7, 51.9, 42.8, 56.2, 29.7, 37.1, 3.1, 23.0, 0.0];
+new Chart(document.getElementById('chart-weekly'),{type:'bar',
+  data:{labels:["08-10", "08-17", "08-24", "08-31", "09-07", "09-14", "09-21", "09-28", "10-05", "10-12", "10-19", "10-26", "11-02", "11-09", "11-16", "11-23"],datasets:[
+    {label:'Weekly km',data:wd,backgroundColor:wd.map((_,i)=>i===15?'#f97316':'rgba(249,115,22,.48)'),borderRadius:4,order:2},
+    {type:'line',label:'8-wk avg',data:[34.8, 34.8, 34.8, 34.8, 34.8, 34.8, 34.8, 34.8, 34.8, 34.8, 34.8, 34.8, 34.8, 34.8, 34.8, 34.8],borderColor:'rgba(20,184,166,.65)',borderWidth:1.5,borderDash:[6,4],pointRadius:0,tension:0,order:1}
+  ]},
+  options:{responsive:true,maintainAspectRatio:true,
+    plugins:{legend:{labels:{color:'#5a6280',boxWidth:12}},tooltip:{callbacks:{label:c=>` ${c.parsed.y} km`}}},
+    scales:{x:{grid:{display:false},ticks:{color:TC,maxRotation:45,font:{size:9}}},y:{grid:{color:GC},ticks:{color:TC,callback:v=>v+'km'}}}}
+});
+const hd=[130, 139, 140, 119, 132, 152, 138, 137, 134, 127, 129, 127, 138, 130, 133, null];
+new Chart(document.getElementById('chart-hr'),{type:'line',
+  data:{labels:["08-10", "08-17", "08-24", "08-31", "09-07", "09-14", "09-21", "09-28", "10-05", "10-12", "10-19", "10-26", "11-02", "11-09", "11-16", "11-23"],datasets:[{label:'Avg HR',data:hd,borderColor:'#ef4444',backgroundColor:'rgba(239,68,68,.08)',borderWidth:2.5,pointRadius:4,pointBackgroundColor:hd.map(h=>h&&h<=126?'#22c55e':'#ef4444'),tension:.3,fill:true}]},
+  options:{responsive:true,maintainAspectRatio:true,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.parsed.y} bpm`}}},
+    scales:{x:{grid:{color:GC},ticks:{color:TC,maxRotation:45,font:{size:9}}},y:{grid:{color:GC},ticks:{color:TC,callback:v=>v+' bpm'}}}}
+});
+const prt=[23.03],prh=[157.0];
+new Chart(document.getElementById('chart-parkrun'),{type:'bar',
+  data:{labels:["10-17"],datasets:[
+    {type:'bar',label:'Time',data:prt,backgroundColor:prt.map(t=>t<20?'#22c55e':t<22?'#f97316':t>27?'#1e2540':'#3b82f6'),borderRadius:3,yAxisID:'y',order:2},
+    {type:'line',label:'HR',data:prh,borderColor:'rgba(239,68,68,.6)',borderWidth:1.5,pointRadius:3,tension:.3,yAxisID:'y2',order:1}
+  ]},
+  options:{responsive:true,maintainAspectRatio:true,
+    plugins:{legend:{labels:{color:'#5a6280',boxWidth:12}}},
+    scales:{x:{grid:{display:false},ticks:{color:TC,font:{size:9}}},
+      y:{grid:{color:GC},reverse:true,min:18,max:32,ticks:{color:TC,callback:v=>`${Math.floor(v)}:${String(Math.round((v-Math.floor(v))*60)).padStart(2,'0')}`}},
+      y2:{grid:{display:false},min:110,max:190,position:'right',ticks:{color:'#ef4444'}}}}
+});
+</script>
+</body>
+</html>
