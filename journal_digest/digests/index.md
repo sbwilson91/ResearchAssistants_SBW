@@ -38,3 +38,4 @@
 | 2026-12-04 | 113 | [2026-12-04-weekly-digest.md](2026-12-04-weekly-digest.html) |
 | 2026-12-12 | 116 | [2026-12-12-weekly-digest.md](2026-12-12-weekly-digest.html) |
 | 2026-12-18 | 110 | [2026-12-18-weekly-digest.md](2026-12-18-weekly-digest.html) |
+| 2026-12-25 | 7 | [2026-12-25-weekly-digest.md](2026-12-25-weekly-digest.html) |
