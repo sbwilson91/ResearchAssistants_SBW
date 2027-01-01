@@ -2082,3 +2082,6 @@ date,tag,count,total_papers
 2026-12-25,cluster:ipsc & derived,6,7
 2026-12-25,cluster:molecular & dissection,1,7
 2026-12-25,organoid,1,7
+2027-01-01,ai,8,16
+2027-01-01,cluster:nndetection & self,2,16
+2027-01-01,cluster:sweet & multi,14,16
